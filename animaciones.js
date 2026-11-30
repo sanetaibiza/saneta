@@ -84,11 +84,6 @@
       lastY = y;
 
       if (!reduce) {
-        if (about) {
-          var r = about.getBoundingClientRect();
-          var t = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight; // -1..1
-          about.style.setProperty("--ap", Math.max(-1, Math.min(1, t)).toFixed(3));
-        }
       }
     }
     function request() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
@@ -112,21 +107,7 @@
 
     /* Ramas de olivo: balanceo suave */
 
-    /* Tarjetas de servicios: inclinación 3D y brillo que sigue al cursor */
     if (finePointer) {
-      document.querySelectorAll(".service").forEach(function (card) {
-        card.addEventListener("pointermove", function (e) {
-          var r = card.getBoundingClientRect();
-          var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-          card.style.setProperty("--ry", ((x - .5) * 10).toFixed(2) + "deg");
-          card.style.setProperty("--rx", ((.5 - y) * 8).toFixed(2) + "deg");
-          card.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
-          card.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
-          card.classList.add("fx-tilt");
-        });
-        card.addEventListener("pointerleave", function () { card.classList.remove("fx-tilt"); });
-      });
-
       /* Motivos: foco de luz */
       document.querySelectorAll(".reason").forEach(function (el) {
         el.addEventListener("pointermove", function (e) {

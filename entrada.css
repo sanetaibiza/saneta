@@ -9,7 +9,7 @@
   background: #fff;
   cursor: pointer;
   clip-path: inset(0 0 0 0);
-  transition: clip-path .7s cubic-bezier(.77, 0, .18, 1);
+  transition: clip-path .8s cubic-bezier(.77, 0, .18, 1);
   /* si algo falla, la entrada se quita sola */
   animation: pl-safety .01s 6s forwards;
 }

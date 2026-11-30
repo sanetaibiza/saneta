@@ -7,7 +7,7 @@
   if (root.classList.contains("pl-skip")) { pl.remove(); return; }
   var logo = pl.querySelector(".pl-logo");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var MIN = reduce ? 200 : 550;               // el logo se ve al menos este tiempo
+  var MIN = reduce ? 200 : 800;               // el logo se ve al menos este tiempo
   var t0 = performance.now(), shown = 0, real = 0, finished = false;
 
   /* Progreso real: imágenes de la página y fuentes */
@@ -52,11 +52,11 @@
     logo.style.setProperty("--rx", "0deg"); logo.style.setProperty("--ry", "0deg");
     logo.style.setProperty("--tx", "0px"); logo.style.setProperty("--ty", "0px");
     pl.classList.add("is-full");                       // brillo
-    setTimeout(function () { pl.classList.add("is-out"); }, reduce ? 0 : 160);        // el logo se despide
+    setTimeout(function () { pl.classList.add("is-out"); }, reduce ? 0 : 220);        // el logo se despide
     setTimeout(function () {
       pl.classList.add("is-leaving");                  // la pantalla se retira hacia la izquierda
       root.classList.remove("pl-on");                  // arranca la animación de la portada
-    }, reduce ? 50 : 300);
-    setTimeout(function () { pl.remove(); }, reduce ? 500 : 1000);
+    }, reduce ? 50 : 400);
+    setTimeout(function () { pl.remove(); }, reduce ? 500 : 1250);
   }
 })();
