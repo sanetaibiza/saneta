@@ -91,6 +91,8 @@
     window.addEventListener("resize", request);
     frame();
 
+    initServices();
+    initCompact();
     if (reduce) { initForm(); return; }
 
     splitHeadings();
@@ -176,6 +178,90 @@
       }).join(" ");
       h.classList.add("fx-split");
     });
+  }
+
+  /* Servicios: al tocar uno, baja al formulario con ese servicio ya elegido.
+     En el móvil, el servicio que queda en el centro de la pantalla se resalta. */
+  function initServices() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".services .service"));
+    var select = document.querySelector('#quote-form [name="tipo_servicio"]');
+    var target = document.getElementById("contacto");
+    var VALUES = ["Viviendas", "Comunidades", "Oficinas y locales", "Cristales", "Urgencias", "Servicios a medida"];
+    cards.forEach(function (card, i) {
+      var go = document.createElement("span");
+      go.className = "fx-go"; go.setAttribute("aria-hidden", "true");
+      go.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
+      card.appendChild(go);
+      if (!select || !target || !VALUES[i]) return;
+      card.classList.add("fx-link");
+      card.setAttribute("tabindex", "0");
+      function choose() {
+        select.value = VALUES[i];
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+        var field = select.closest(".field");
+        if (field) { field.classList.remove("fx-picked"); void field.offsetWidth; field.classList.add("fx-picked"); }
+        target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      }
+      card.addEventListener("click", choose);
+      card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); } });
+    });
+    if (!finePointer && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { en.target.classList.toggle("fx-active", en.isIntersecting); });
+      }, { rootMargin: "-42% 0px -42% 0px" });
+      cards.forEach(function (c) { io.observe(c); });
+    }
+  }
+
+  /* Móvil compacto: «Leer más» en Sobre nosotros, motivos y pie desplegables */
+  function initCompact() {
+    var mq = window.matchMedia("(max-width: 559.98px)");
+    if (!mq.matches) return;
+    var EN = document.documentElement.lang === "en";
+    // Sobre nosotros: se ve el primer párrafo; el resto se despliega
+    var prose = document.querySelector(".about-copy .prose");
+    if (prose && prose.children.length > 1) {
+      var rest = Array.prototype.slice.call(prose.children, 1);
+      var box = document.createElement("div"); box.className = "fx-more-box"; box.id = "fx-more-box";
+      var inner = document.createElement("div"); box.appendChild(inner);
+      rest.forEach(function (p) { inner.appendChild(p); });
+      prose.appendChild(box);
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "fx-more";
+      btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "fx-more-box");
+      btn.textContent = EN ? "Read more" : "Leer más";
+      btn.addEventListener("click", function () {
+        var open = box.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", String(open));
+        btn.textContent = open ? (EN ? "Read less" : "Leer menos") : (EN ? "Read more" : "Leer más");
+      });
+      prose.after(btn);
+    }
+    // Por qué SA NETA: acordeón
+    var reasons = document.querySelector(".reasons");
+    if (reasons) {
+      reasons.classList.add("fx-acc");
+      Array.prototype.forEach.call(reasons.querySelectorAll(".reason"), function (r, i) {
+        var h = r.querySelector("h3"); if (!h) return;
+        h.setAttribute("role", "button"); h.setAttribute("tabindex", "0"); h.setAttribute("aria-expanded", "false");
+        function toggle() { var open = r.classList.toggle("is-open"); h.setAttribute("aria-expanded", String(open)); }
+        h.addEventListener("click", toggle);
+        h.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+        if (i === 0) { r.classList.add("is-open"); h.setAttribute("aria-expanded", "true"); }
+      });
+    }
+    // Pie: listas desplegables
+    var foot = document.querySelector(".footer-grid");
+    if (foot) {
+      foot.classList.add("fx-foot");
+      Array.prototype.forEach.call(foot.querySelectorAll(".footer-col"), function (col) {
+        var t = col.querySelector(".footer-title"); if (!t) return;
+        t.setAttribute("role", "button"); t.setAttribute("tabindex", "0"); t.setAttribute("aria-expanded", "false");
+        function toggle() { var open = col.classList.toggle("is-open"); t.setAttribute("aria-expanded", String(open)); }
+        t.addEventListener("click", toggle);
+        t.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+      });
+    }
   }
 
   /* Formulario: barra dorada que avanza al rellenar los campos obligatorios */

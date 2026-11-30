@@ -236,3 +236,84 @@ html.pl-on .hero .fx-w { animation-play-state: paused; }
   .service .service-photo { clip-path: inset(0 round 999px 999px 0 0); transition: transform 1.1s var(--ease), clip-path 1.1s var(--ease); }
   .service:hover .service-photo { transform: scale(1.06); clip-path: inset(2.83% round 999px 999px 0 0); }
 }
+
+
+/* ---------- Servicios interactivos: tocar uno lleva al formulario con ese servicio elegido ---------- */
+.service.fx-link { cursor: pointer; }
+.service:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
+.fx-go { position: absolute; right: .9rem; bottom: .9rem; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 1px solid rgba(16, 42, 84, .25); color: var(--navy); background: rgba(255, 255, 255, .7); transition: background-color .4s var(--ease), border-color .4s var(--ease), transform .4s var(--ease), color .4s var(--ease); }
+.fx-go svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.service:hover .fx-go, .service.fx-active .fx-go { background: var(--navy); border-color: var(--navy); color: #fff; transform: translateX(3px); }
+.service { position: relative; }
+@media (min-width: 560px) { .fx-go { right: 50%; margin-right: -.95rem; bottom: .7rem; opacity: 0; } .service:hover .fx-go { opacity: 1; transform: none; } .service { padding-bottom: 3.2rem; } }
+/* el campo del formulario parpadea suave en verde oliva cuando se rellena solo */
+@keyframes fx-picked { 0% { box-shadow: 0 0 0 0 rgba(143, 154, 116, .55); } 100% { box-shadow: 0 0 0 10px rgba(143, 154, 116, 0); } }
+.field.fx-picked select { animation: fx-picked 1.2s .6s ease-out 2; }
+
+@media (max-width: 559.98px) {
+  .service { padding-right: 3.2rem; transition: background-color .45s var(--ease), box-shadow .45s var(--ease), transform .2s var(--ease); }
+  .service:active { transform: scale(.98); }
+  .service.fx-active { background: var(--sky-light); box-shadow: inset 3px 0 0 var(--sun), 0 .8rem 1.8rem rgba(16, 42, 84, .08); }
+  .service .service-photo { transition: transform 1.1s var(--ease), clip-path 1.1s var(--ease); }
+  .service.fx-active .service-photo { transform: scale(1.06); clip-path: inset(2.83% round 999px 999px 0 0); }
+  .fx-go { top: 50%; bottom: auto; margin-top: -.95rem; }
+  .service.fx-active .fx-go { transform: translateX(2px); }
+}
+
+
+/* =========================================================
+   MÓVIL COMPACTO: todos los apartados más cortos de leer, sin perder la interacción
+   ========================================================= */
+@media (max-width: 559.98px) {
+  :root { --section-y: 3rem; }
+  .section-head { margin-bottom: 1.6rem; gap: .6rem; }
+  .section-head h2::after, .why-intro h2::after { margin-top: .9rem; }
+  .section-sub { font-size: 1.02rem; }
+
+  /* Sobre nosotros: foto más pequeña, valores en una fila y el texto se despliega */
+  .about { gap: 1.6rem; }
+  .about-visual { width: min(62%, 13rem); }
+  .about-copy { gap: .8rem; }
+  .about-copy h2 { font-size: 2.4rem; }
+  .pillars { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: .45rem; width: 100%; }
+  .pillars li, .pillars li:last-child { flex: 0 0 auto; justify-content: center; text-align: center; padding: .5rem .62rem; border: 1px solid rgba(16, 42, 84, .18); border-radius: 999px; font-size: .56rem; letter-spacing: .06em; white-space: nowrap; }
+  .pillars { flex-wrap: nowrap; justify-content: space-between; gap: .3rem; }
+  .fx-more-box { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease); }
+  .fx-more-box > div { overflow: hidden; }
+  .fx-more-box > div > p + p { margin-top: 1.1em; }
+  .fx-more-box.is-open { grid-template-rows: 1fr; }
+  .fx-more { display: inline-flex; align-items: center; gap: .5rem; margin-top: .2rem; padding: .5rem 0; border: 0; background: none; font: 500 .72rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--navy); cursor: pointer; }
+  .fx-more::after { content: ""; width: 1.4rem; height: 1px; background: var(--sun); transition: width .4s var(--ease); }
+  .fx-more[aria-expanded="true"]::after { width: .6rem; }
+
+  /* Por qué SA NETA: solo los títulos; al tocar uno se abre su texto */
+  .reasons { gap: .55rem; }
+  .fx-acc .reason { padding: .95rem 1.1rem; row-gap: 0; }
+  .fx-acc .reason h3 { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 1.12rem; cursor: pointer; }
+  .fx-acc .reason h3::after { content: ""; flex: none; width: .55rem; height: .55rem; border-right: 1.5px solid var(--sun); border-bottom: 1.5px solid var(--sun); transform: rotate(45deg) translateY(-2px); transition: transform .4s var(--ease); }
+  .fx-acc .reason.is-open h3::after { transform: rotate(225deg) translateY(-2px); }
+  .fx-acc .reason p { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .5s var(--ease), opacity .4s var(--ease), margin .4s var(--ease); }
+  .fx-acc .reason.is-open p { max-height: 14rem; opacity: 1; margin-top: .5rem; }
+
+  /* Así trabajamos: más juntos */
+  .steps { --num: 3rem; }
+  .step { padding-bottom: 1.15rem; column-gap: .9rem; }
+  .step-num { font-size: 1.15rem; }
+  .step h3 { font-size: 1.05rem; }
+  .step p { font-size: .9rem; line-height: 1.5; }
+
+  /* Contacto */
+  .form-grid { gap: .9rem; }
+  .quote-form { padding: 1.25rem 1.1rem; }
+  .contact-info { gap: .9rem; }
+
+  /* Pie: las listas se despliegan al tocar el título */
+  .footer-grid { gap: 1.4rem; }
+  .footer-logo { width: 9rem; }
+  .fx-foot .footer-col { gap: 0; }
+  .fx-foot .footer-title { display: flex; align-items: center; justify-content: space-between; padding: .8rem 0; cursor: pointer; }
+  .fx-foot .footer-title::after { content: "+"; font-size: 1.1rem; font-weight: 400; color: var(--sun); transition: transform .4s var(--ease); }
+  .fx-foot .footer-col.is-open .footer-title::after { transform: rotate(45deg); }
+  .fx-foot .footer-col ul { max-height: 0; overflow: hidden; transition: max-height .5s var(--ease); }
+  .fx-foot .footer-col.is-open ul { max-height: 30rem; }
+}
