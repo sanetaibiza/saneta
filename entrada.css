@@ -1,0 +1,48 @@
+/* =========================================================
+   SA NETA · ENTRADA CON EL LOGO
+   El logo aparece en blanco, se va «llenando» mientras carga la web
+   (reacciona al ratón o al dedo), y la pantalla se retira hacia la izquierda.
+   ========================================================= */
+.pl {
+  position: fixed; inset: 0; z-index: 2000;
+  display: grid; place-items: center;
+  background: #fff;
+  cursor: pointer;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path .7s cubic-bezier(.77, 0, .18, 1);
+  /* si algo falla, la entrada se quita sola */
+  animation: pl-safety .01s 6s forwards;
+}
+.pl.is-leaving { clip-path: inset(0 100% 0 0); }
+html.pl-on { overflow: hidden; }
+html.pl-skip .pl { display: none; }
+html.pl-on .hero *, html.pl-on .hero { animation-play-state: paused !important; }
+
+.pl-logo {
+  position: relative;
+  width: clamp(170px, 22vw, 250px);
+  aspect-ratio: 720 / 625;
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate(var(--tx, 0px), var(--ty, 0px));
+  transition: transform .5s cubic-bezier(.16, 1, .3, 1), opacity .35s ease, translate .35s ease;
+  will-change: transform;
+}
+.pl-logo img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+/* copia tenue debajo y copia completa que se va descubriendo de abajo arriba, como agua que llena */
+.pl-ghost { opacity: .16; filter: grayscale(1); }
+.pl-fill { clip-path: inset(calc(100% - var(--p, 0) * 100%) 0 0 0); transition: clip-path .25s ease-out; }
+/* brillo que cruza el logo al terminar */
+.pl-logo::after {
+  content: ""; position: absolute; inset: -4%; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .9) 50%, transparent 65%);
+  mix-blend-mode: screen; transform: translateX(-120%); opacity: 0;
+}
+.pl.is-full .pl-logo::after { opacity: 1; transition: transform .6s cubic-bezier(.16, 1, .3, 1); transform: translateX(120%); }
+.pl.is-out .pl-logo { opacity: 0; translate: 0 -14px; }
+
+
+@keyframes pl-safety { to { visibility: hidden; opacity: 0; pointer-events: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pl, .pl-logo, .pl-fill { transition: opacity .4s ease !important; }
+  .pl.is-leaving { clip-path: none; opacity: 0; }
+}

@@ -1,0 +1,247 @@
+/* =========================================================
+   SA NETA · CAPA DE ANIMACIÓN E INTERACCIÓN (propuesta)
+   Se carga después de styles.css. No cambia textos ni formulario:
+   solo añade movimiento e interacción. Todo se desactiva si el
+   visitante pide «reducir movimiento» en su sistema.
+   ========================================================= */
+
+/* Color de detalle: verde oliva, el del olivo del logo (sustituye al amarillo dorado) */
+:root { --sun: #8f9a74; }
+
+main#contenido { overflow-x: clip; }
+
+/* Barra fina dorada de progreso de lectura */
+.fx-progress {
+  position: fixed; inset: 0 0 auto 0; z-index: 200;
+  height: 3px; pointer-events: none;
+  background: var(--sun);
+  transform-origin: 0 50%; transform: scaleX(var(--p, 0));
+}
+
+/* Botón «volver arriba» con anillo de progreso */
+.fx-top {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 90;
+  display: grid; place-items: center;
+  width: 3.25rem; aspect-ratio: 1; padding: 0;
+  border: 0; border-radius: 50%;
+  background: var(--white); color: var(--navy);
+  box-shadow: 0 .5rem 1.5rem rgba(16, 42, 84, .14);
+  cursor: pointer;
+  opacity: 0; visibility: hidden; transform: translateY(1rem) scale(.9);
+  transition: opacity .4s var(--ease), transform .4s var(--ease), visibility 0s .4s;
+}
+.fx-top.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .4s var(--ease), transform .4s var(--ease); }
+.fx-top:hover { transform: translateY(-3px); }
+.fx-top svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fx-top .ring-bg { fill: none; stroke: var(--sky-light, #dcebf8); stroke-width: 2; }
+.fx-top .ring { fill: none; stroke: var(--sun); stroke-width: 2; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; stroke-dasharray: 138.2; stroke-dashoffset: calc(138.2 * (1 - var(--p, 0))); }
+.fx-top .arrow { position: relative; width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.float-actions .fx-top { position: relative; right: auto; bottom: auto; }
+@media (max-width: 767.98px) { .fx-top { bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); right: 1rem; width: 2.9rem; } }
+
+/* Etiqueta discreta de «demostración» (solo en esta propuesta) */
+.fx-demo {
+  position: fixed; left: 50%; bottom: 1.1rem; translate: -50% 0; z-index: 95;
+  padding: .45rem .9rem; border-radius: 999px;
+  background: var(--navy); color: #fff;
+  font: 500 .68rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase;
+  box-shadow: 0 .4rem 1rem rgba(16, 42, 84, .2);
+  cursor: pointer; border: 0;
+}
+@media (max-width: 767.98px) { .fx-demo { left: .75rem; translate: none; bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px)); font-size: .58rem; padding: .35rem .7rem; } }
+.fx-demo { opacity: .85; }
+
+@media (prefers-reduced-motion: no-preference) {
+
+  html { scroll-behavior: smooth; }
+
+  /* ---------- Cabecera: se esconde al bajar, vuelve al subir ---------- */
+  .site-header { transition: transform .5s var(--ease), background-color .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease); }
+  .site-header.is-scrolled { box-shadow: 0 .6rem 2rem rgba(16, 42, 84, .07); }
+  html:not(.menu-open) .site-header.fx-hide { transform: translateY(-105%); }
+
+  /* Enlaces del menú: filete dorado que crece */
+  @media (min-width: 1180px) {
+    .nav-list a { background: linear-gradient(var(--sun), var(--sun)) 0 100% / 0 1px no-repeat; transition: background-size .45s var(--ease), color .3s var(--ease); }
+    .nav-list a:hover, .nav-list a[aria-current] { background-size: 100% 1px; }
+  }
+
+  /* Menú móvil: los enlaces entran uno a uno */
+  @media (max-width: 1179.98px) {
+    .site-nav { clip-path: circle(0% at calc(100% - 2.5rem) 0); transition: clip-path .6s var(--ease), opacity .3s var(--ease), visibility 0s .6s; transform: none; }
+    .site-nav.is-open { clip-path: circle(150% at calc(100% - 2.5rem) 0); transition: clip-path .7s var(--ease), opacity .3s var(--ease); }
+    .site-nav .nav-list li, .site-nav .nav-extra > * { opacity: 0; transform: translateY(.8rem); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+    .site-nav.is-open .nav-list li, .site-nav.is-open .nav-extra > * { opacity: 1; transform: none; }
+    .site-nav.is-open .nav-list li:nth-child(1) { transition-delay: .12s; }
+    .site-nav.is-open .nav-list li:nth-child(2) { transition-delay: .18s; }
+    .site-nav.is-open .nav-list li:nth-child(3) { transition-delay: .24s; }
+    .site-nav.is-open .nav-list li:nth-child(4) { transition-delay: .30s; }
+    .site-nav.is-open .nav-list li:nth-child(5) { transition-delay: .36s; }
+    .site-nav.is-open .nav-list li:nth-child(6) { transition-delay: .42s; }
+    .site-nav.is-open .nav-extra > * { transition-delay: .48s; }
+    .menu-toggle-bars span { transition: transform .4s var(--ease), opacity .3s var(--ease); }
+  }
+
+  /* ---------- Portada: entrada potente ---------- */
+  /* Movimiento con el ratón y al hacer scroll (variables puestas por JS) */
+  /* Titular: palabra a palabra */
+  .hero-title .fx-w { display: inline-block; opacity: 0; transform: translateY(.6em); filter: blur(4px); animation: fx-word .9s var(--ease) forwards; }
+  .hero-kicker { animation: fx-track 1.4s .1s var(--ease) both; }
+
+  /* ---------- Títulos de sección: el filete dorado se dibuja ---------- */
+  .js .section-head h2::after, .js .why-intro h2::after { transform: scaleX(0); transition: transform 1.1s .35s var(--ease); }
+  .js .section-head.is-in h2::after, .js .why-intro.is-in h2::after { transform: scaleX(1); }
+
+  /* ---------- Servicios: foto que se descubre, inclinación 3D y brillo ---------- */
+  .js .service .service-photo { opacity: 0; clip-path: inset(7.6% 7.6% 7.6% 7.6% round 999px 999px 0 0); transform: scale(1.18); transition: opacity 0s .55s, clip-path 1.6s .5s var(--ease), transform 1.8s .5s var(--ease); }
+  .js .service.is-in .service-photo { opacity: 1; clip-path: inset(0 0 0 0 round 999px 999px 0 0); transform: scale(1); }
+  .js .service.is-in:hover .service-photo { clip-path: inset(3.3% 3.3% 3.3% 3.3% round 999px 999px 0 0); }
+  .js .service.is-in:hover .service-photo { transform: scale(1.07); transition: transform 1.2s var(--ease); }
+  .service { transform-style: preserve-3d; will-change: transform; }
+  .js .service.is-in.fx-tilt, .service.fx-tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-.35rem); transition: transform .15s linear, background-color .5s var(--ease), box-shadow .5s var(--ease); box-shadow: 0 1.5rem 3rem rgba(16, 42, 84, .12); }
+  .service::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s var(--ease); background: radial-gradient(22rem circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, .55), transparent 45%); }
+  .service { position: relative; }
+  .service.fx-tilt::after { opacity: 1; }
+  .service:hover .service-icon { animation: fx-pop .6s var(--ease); }
+
+  /* ---------- Quiénes somos: disco y foto con parallax ---------- */
+  .about-disc { translate: 0 calc(var(--ap, 0) * -40px); transition: translate .2s linear; }
+  .about-photo img { scale: 1.12; translate: 0 calc(var(--ap, 0) * 24px); transition: translate .2s linear; }
+
+  .pillars > * { transition: transform .4s var(--ease); }
+  .pillars > *:hover { transform: translateY(-4px); }
+
+  /* ---------- Por qué: foco de luz que sigue al cursor y filete dorado ---------- */
+  .reason { position: relative; overflow: hidden; isolation: isolate; transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+  .reason::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .4s var(--ease); background: radial-gradient(18rem circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .85), transparent 60%); }
+  .reason::after { content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 3px; border-radius: 3px; background: var(--sun); transform: scaleY(0); transition: transform .5s var(--ease); }
+  .reason:hover, .reason.fx-active, .js .reasons .reason.is-in.fx-active { transform: translateX(.4rem); box-shadow: 0 1rem 2.4rem rgba(16, 42, 84, .07); }
+  .reason:hover::before { opacity: 1; }
+  .reason:hover::after, .reason.fx-active::after { transform: scaleY(1); }
+  .js .reasons .reason[data-reveal] { transform: translateX(2rem); }
+  .js .reasons .reason[data-reveal].is-in { transform: none; }
+  .js .reasons .reason[data-reveal].is-in:hover { transform: translateX(.4rem); }
+
+  /* ---------- Así trabajamos: la línea se dibuja y los números se encienden ---------- */
+  .js .step:not(:last-child)::after { transform: scaleX(0); transform-origin: 0 50%; transition: transform 1s var(--ease); background: var(--navy); }
+  .js .step.fx-on:not(:last-child)::after { transform: scaleX(1); }
+  .step-num { transition: background-color .6s var(--ease), color .6s var(--ease), transform .6s var(--ease), box-shadow .6s var(--ease); }
+  .step.fx-on .step-num { background: var(--navy); color: var(--white); box-shadow: 0 0 0 6px rgba(255, 255, 255, .7); }
+  .step:hover .step-num { transform: scale(1.08) rotate(-6deg); box-shadow: 0 0 0 8px var(--sun); }
+  @media (max-width: 899.98px) { .js .step:not(:last-child)::after { transform-origin: 50% 0; } }
+
+  /* ---------- Botones: relleno que barre, efecto imán y onda al pulsar ---------- */
+  .btn { position: relative; overflow: hidden; isolation: isolate; will-change: transform; }
+  .btn::before { content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; background: var(--sun); transform: translateX(-101%); transition: transform .55s var(--ease); }
+  .btn:hover::before, .btn:focus-visible::before { transform: none; }
+  .btn-primary:hover { background: var(--navy); border-color: var(--sun); color: var(--navy); }
+  .btn-outline:hover { border-color: var(--sun); }
+  .btn.fx-mag { transition: transform .25s var(--ease), background-color .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease); }
+  .fx-ripple { position: absolute; z-index: -1; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: rgba(255, 255, 255, .55); pointer-events: none; animation: fx-ripple .7s var(--ease) forwards; }
+
+  /* Banda de presupuesto: brillo que la recorre al aparecer */
+  .cta-band { position: relative; overflow: hidden; }
+  .cta-band::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .35) 50%, transparent 65%); transform: translateX(-100%); }
+  .cta-band.is-in::after { animation: fx-shine 1.8s .5s var(--ease) both; }
+
+  /* ---------- Formulario: el mismo, con respuesta visual al rellenar ---------- */
+  .quote-form { position: relative; }
+  .fx-form-bar { position: absolute; left: 2rem; right: 2rem; top: 1rem; height: 3px; border-radius: 3px; background: rgba(16, 42, 84, .08); overflow: hidden; }
+  .fx-form-bar i { display: block; height: 100%; background: var(--sun); transform-origin: 0 50%; transform: scaleX(var(--fp, 0)); transition: transform .6s var(--ease); }
+  .quote-form .field { transition: transform .35s var(--ease); }
+  .quote-form .field:focus-within { transform: translateY(-2px); }
+  .quote-form .field:focus-within label { color: var(--navy); }
+  .quote-form input, .quote-form select, .quote-form textarea { transition: border-color .35s var(--ease), box-shadow .35s var(--ease), background-color .35s var(--ease); }
+  .quote-form input:focus, .quote-form select:focus, .quote-form textarea:focus { box-shadow: 0 0 0 4px rgba(143, 154, 116, .3); }
+  .quote-form .field.fx-ok input, .quote-form .field.fx-ok select, .quote-form .field.fx-ok textarea { background-color: #fbfdff; }
+  #form-thanks:not([hidden]) { animation: fx-door .9s var(--ease) both; }
+
+  /* Contacto y pie */
+  .contact-info a, .site-footer a { transition: color .3s var(--ease); }
+  .site-footer img { transition: transform .8s var(--ease); }
+  .site-footer img:hover { transform: rotate(-3deg) scale(1.04); }
+  .mobile-bar { transition: transform .5s var(--ease); }
+  .mobile-bar.fx-hide { transform: translateY(110%); }
+}
+
+@keyframes fx-door { from { opacity: 0; transform: translateY(3rem) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes fx-logo { from { opacity: 0; transform: scale(.88); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes fx-word { to { opacity: 1; transform: none; filter: none; } }
+@keyframes fx-track { from { opacity: 0; letter-spacing: .5em; } to { opacity: 1; } }
+@keyframes fx-branch-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fx-sway { from { rotate: -1.2deg; } to { rotate: 1.4deg; } }
+@keyframes fx-pop { 0% { scale: 1; } 40% { scale: 1.14; } 100% { scale: 1; } }
+@keyframes fx-ripple { to { transform: scale(28); opacity: 0; } }
+@keyframes fx-shine { to { transform: translateX(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-progress, .fx-form-bar { display: none; }
+}
+
+/* =========================================================
+   V2 · MÁS PROFESIONAL Y SORPRENDENTE
+   ========================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---------- Títulos: letra a letra, tras una máscara ---------- */
+  .fx-split .fx-wd { display: inline-block; white-space: nowrap; }
+  .fx-split .fx-ch { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+  .fx-split .fx-ch > span { display: inline-block; transform: translateY(105%) rotate(4deg); transform-origin: 0 100%; transition: transform .9s var(--ease); transition-delay: calc(var(--i) * 28ms + .05s); }
+  .is-in .fx-split .fx-ch > span, .fx-split.is-in .fx-ch > span { transform: none; }
+
+  /* ---------- Portada al hacer scroll: entras por la puerta ---------- */
+
+  /* ---------- Cortinilla de color sobre las fotos ---------- */
+  .service-top::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; background: var(--navy); transform-origin: 50% 0; transform: scaleY(0); pointer-events: none; }
+  .js .service.is-in .service-top::before { animation: fx-curtain 1.25s var(--ease) both; }
+  .js .services .service:nth-child(2).is-in .service-top::before { animation-delay: .1s; }
+  .js .services .service:nth-child(3).is-in .service-top::before { animation-delay: .2s; }
+  .js .services .service:nth-child(4).is-in .service-top::before { animation-delay: .3s; }
+  .js .services .service:nth-child(5).is-in .service-top::before { animation-delay: .4s; }
+  .js .services .service:nth-child(6).is-in .service-top::before { animation-delay: .5s; }
+  .service-icon { z-index: 3; }
+  .about-photo::after { content: ""; position: absolute; inset: 0; background: var(--navy); transform: scaleY(0); transform-origin: 50% 0; pointer-events: none; }
+  .js .about-visual.is-in .about-photo::after { animation: fx-curtain 1.3s var(--ease) both; }
+
+  /* Sello del icono: anillo dorado que gira al pasar */
+  .service-icon::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px dashed var(--sun); opacity: 0; transition: opacity .4s var(--ease); }
+  .service:hover .service-icon::after { opacity: 1; animation: fx-spin 8s linear infinite; }
+
+  /* Pasos: anillo dorado alrededor del número cuando se enciende */
+  .step-num::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 1px solid var(--sun); transform: scale(.6); opacity: 0; transition: transform .8s var(--ease), opacity .8s var(--ease); }
+  .step.fx-on .step-num::after { transform: none; opacity: 1; }
+
+  /* Contacto: los datos entran escalonados */
+  .js .contact-info > * { opacity: 0; transform: translateY(1rem); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .js .contact-info.is-in > * { opacity: 1; transform: none; }
+  .js .contact-info.is-in > *:nth-child(2) { transition-delay: .1s; }
+  .js .contact-info.is-in > *:nth-child(3) { transition-delay: .2s; }
+  .js .contact-info.is-in > *:nth-child(4) { transition-delay: .3s; }
+  .js .contact-info.is-in > *:nth-child(5) { transition-delay: .4s; }
+}
+@keyframes fx-curtain { 0% { transform: scaleY(0); transform-origin: 50% 0; } 45% { transform: scaleY(1); transform-origin: 50% 0; } 55% { transform: scaleY(1); transform-origin: 50% 100%; } 100% { transform: scaleY(0); transform-origin: 50% 100%; } }
+@keyframes fx-spin { to { rotate: 360deg; } }
+
+
+/* La portada espera a que termine la entrada del logo */
+html.pl-on .hero .fx-w { animation-play-state: paused; }
+
+/* ---------- Móvil: servicios compactos, en filas (foto en arco pequeña + texto) ---------- */
+@media (max-width: 559.98px) {
+  .services { --svc-gap: .7rem; }
+  .service {
+    grid-template-columns: 5.6rem minmax(0, 1fr); grid-template-rows: auto 1fr;
+    column-gap: 1rem; row-gap: .3rem; align-items: start; justify-items: start;
+    padding: .8rem 1rem .8rem .8rem; text-align: left;
+    border-radius: var(--radius-soft);
+  }
+  .service-top { grid-row: 1 / span 2; width: 5.6rem; aspect-ratio: 5.6 / 6.6; margin: 0; border-radius: 999px 999px 10px 10px; overflow: hidden; }
+  .service-icon { display: none; }
+  .service h3 { padding: .35rem 0 0; font-size: .74rem; letter-spacing: .16em; text-align: left; }
+  .service p { padding: 0; max-width: none; font-size: .9rem; line-height: 1.5; text-align: left; }
+  .service::after { display: none; }
+}
+
+/* Banda de presupuesto en móvil: sin el hueco entre la pregunta y el texto */
+@media (max-width: 759.98px) { .cta-band-text { flex: none; } }
