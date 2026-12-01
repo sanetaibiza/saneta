@@ -88,6 +88,7 @@
     frame();
 
     initServices();
+    initHorarioMsg();
     if (reduce) { initForm(); return; }
 
     splitHeadings();
@@ -203,6 +204,17 @@
       box.addEventListener("scroll", function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
       update();
     }
+  }
+
+  /* Mensaje propio para el campo «Día y horario preferido» (ahora obligatorio) */
+  function initHorarioMsg() {
+    var form = document.getElementById("quote-form");
+    if (!form || !("MutationObserver" in window)) return;
+    var msg = document.documentElement.lang === "en" ? "Please tell us your preferred day and time." : "Indica el día y el horario que prefieres.";
+    new MutationObserver(function () {
+      var e = document.getElementById("f-horario-error");
+      if (e && e.textContent !== msg) e.textContent = msg;
+    }).observe(form, { childList: true, subtree: true, characterData: true });
   }
 
   /* Formulario: barra dorada que avanza al rellenar los campos obligatorios */
