@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="pl-on" lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -51,6 +51,9 @@
         imagesrcset="../assets/logo-simple-360.webp 360w, ../assets/logo-simple-720.webp 720w" imagesizes="(max-width: 899px) 62vw, 26rem">
 
   <link rel="stylesheet" href="../css/styles.css?v=20261124b">
+  <link rel="stylesheet" href="../entrada.css?v=3">
+  <link rel="stylesheet" href="../animaciones.css?v=7">
+  <script>/* la entrada del logo solo la primera vez de cada visita */try{if(sessionStorage.getItem("saneta-entrada")){var r=document.documentElement;r.classList.remove("pl-on");r.classList.add("pl-skip")}}catch(e){}</script>
 
   <!-- Datos estructurados (schema.org). Solo contienen información real.
        La web, el logo y el teléfono se añaden solos desde js/config.js (SITE_URL, PHONE) cuando dejan de estar entre corchetes.
@@ -143,6 +146,13 @@
 </head>
 
 <body>
+  <!-- ENTRADA: el logo aparece y se llena mientras carga la web (css/entrada.css · js/entrada.js) -->
+  <div class="pl" id="pl" aria-hidden="true">
+    <div class="pl-logo">
+      <img class="pl-ghost" src="../assets/logo-720.webp" width="720" height="625" alt="">
+      <img class="pl-fill" src="../assets/logo-720.webp" width="720" height="625" alt="">
+    </div>
+  </div>
   <a class="skip-link" href="#contenido">Skip to content</a>
 
   <!-- ================= BARRA SUPERIOR (ordenador) ================= -->
@@ -657,5 +667,7 @@
 
   <script src="../js/config.js?v=20261103b" defer></script>
   <script src="../js/main.js?v=20261124b" defer></script>
+  <script src="../entrada.js?v=3" defer></script>
+  <script src="../animaciones.js?v=7" defer></script>
 </body>
 </html>
