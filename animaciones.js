@@ -43,9 +43,6 @@
     if (!LIVE) document.body.appendChild(badge);
 
     /* Barra de progreso y botón volver arriba */
-    var bar = document.createElement("div");
-    bar.className = "fx-progress"; bar.setAttribute("aria-hidden", "true");
-    document.body.appendChild(bar);
 
     var top = document.createElement("button");
     top.type = "button"; top.className = "fx-top";
@@ -67,7 +64,6 @@
       var y = window.scrollY;
       var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       var p = Math.min(1, y / max);
-      bar.style.setProperty("--p", p.toFixed(4));
       top.style.setProperty("--p", p.toFixed(4));
       top.classList.toggle("is-on", y > window.innerHeight * .8);
 
@@ -179,31 +175,9 @@
     });
   }
 
-  /* Servicios: al tocar uno, baja al formulario con ese servicio ya elegido.
-     En el móvil, el servicio que queda en el centro de la pantalla se resalta. */
+  /* Servicios: en el móvil, carrusel; el servicio que queda en el centro se resalta. */
   function initServices() {
     var cards = Array.prototype.slice.call(document.querySelectorAll(".services .service"));
-    var select = document.querySelector('#quote-form [name="tipo_servicio"]');
-    var target = document.getElementById("contacto");
-    var VALUES = ["Viviendas", "Comunidades", "Oficinas y locales", "Cristales", "Urgencias", "Servicios a medida"];
-    cards.forEach(function (card, i) {
-      var go = document.createElement("span");
-      go.className = "fx-go"; go.setAttribute("aria-hidden", "true");
-      go.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
-      card.appendChild(go);
-      if (!select || !target || !VALUES[i]) return;
-      card.classList.add("fx-link");
-      card.setAttribute("tabindex", "0");
-      function choose() {
-        select.value = VALUES[i];
-        select.dispatchEvent(new Event("change", { bubbles: true }));
-        var field = select.closest(".field");
-        if (field) { field.classList.remove("fx-picked"); void field.offsetWidth; field.classList.add("fx-picked"); }
-        target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-      }
-      card.addEventListener("click", choose);
-      card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); } });
-    });
     // Móvil: carrusel con puntos; la tarjeta del centro se resalta
     var box = document.querySelector(".services");
     if (box && cards.length && window.matchMedia("(max-width: 559.98px)").matches) {
