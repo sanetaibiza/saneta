@@ -92,7 +92,6 @@
     frame();
 
     initServices();
-    initCompact();
     if (reduce) { initForm(); return; }
 
     splitHeadings();
@@ -205,62 +204,30 @@
       card.addEventListener("click", choose);
       card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); } });
     });
-    if (!finePointer && "IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { en.target.classList.toggle("fx-active", en.isIntersecting); });
-      }, { rootMargin: "-42% 0px -42% 0px" });
-      cards.forEach(function (c) { io.observe(c); });
-    }
-  }
-
-  /* Móvil compacto: «Leer más» en Sobre nosotros, motivos y pie desplegables */
-  function initCompact() {
-    var mq = window.matchMedia("(max-width: 559.98px)");
-    if (!mq.matches) return;
-    var EN = document.documentElement.lang === "en";
-    // Sobre nosotros: se ve el primer párrafo; el resto se despliega
-    var prose = document.querySelector(".about-copy .prose");
-    if (prose && prose.children.length > 1) {
-      var rest = Array.prototype.slice.call(prose.children, 1);
-      var box = document.createElement("div"); box.className = "fx-more-box"; box.id = "fx-more-box";
-      var inner = document.createElement("div"); box.appendChild(inner);
-      rest.forEach(function (p) { inner.appendChild(p); });
-      prose.appendChild(box);
-      var btn = document.createElement("button");
-      btn.type = "button"; btn.className = "fx-more";
-      btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "fx-more-box");
-      btn.textContent = EN ? "Read more" : "Leer más";
-      btn.addEventListener("click", function () {
-        var open = box.classList.toggle("is-open");
-        btn.setAttribute("aria-expanded", String(open));
-        btn.textContent = open ? (EN ? "Read less" : "Leer menos") : (EN ? "Read more" : "Leer más");
+    // Móvil: carrusel con puntos; la tarjeta del centro se resalta
+    var box = document.querySelector(".services");
+    if (box && cards.length && window.matchMedia("(max-width: 559.98px)").matches) {
+      var EN = document.documentElement.lang === "en";
+      var dots = document.createElement("div"); dots.className = "fx-dots";
+      dots.setAttribute("aria-label", EN ? "Services" : "Servicios");
+      cards.forEach(function (c, i) {
+        var d = document.createElement("button"); d.type = "button";
+        d.setAttribute("aria-label", (c.querySelector("h3") || {}).textContent || String(i + 1));
+        d.addEventListener("click", function () { box.scrollTo({ left: c.offsetLeft - (box.clientWidth - c.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" }); });
+        dots.appendChild(d);
       });
-      prose.after(btn);
-    }
-    // Por qué SA NETA: acordeón
-    var reasons = document.querySelector(".reasons");
-    if (reasons) {
-      reasons.classList.add("fx-acc");
-      Array.prototype.forEach.call(reasons.querySelectorAll(".reason"), function (r, i) {
-        var h = r.querySelector("h3"); if (!h) return;
-        h.setAttribute("role", "button"); h.setAttribute("tabindex", "0"); h.setAttribute("aria-expanded", "false");
-        function toggle() { var open = r.classList.toggle("is-open"); h.setAttribute("aria-expanded", String(open)); }
-        h.addEventListener("click", toggle);
-        h.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
-        if (i === 0) { r.classList.add("is-open"); h.setAttribute("aria-expanded", "true"); }
-      });
-    }
-    // Pie: listas desplegables
-    var foot = document.querySelector(".footer-grid");
-    if (foot) {
-      foot.classList.add("fx-foot");
-      Array.prototype.forEach.call(foot.querySelectorAll(".footer-col"), function (col) {
-        var t = col.querySelector(".footer-title"); if (!t) return;
-        t.setAttribute("role", "button"); t.setAttribute("tabindex", "0"); t.setAttribute("aria-expanded", "false");
-        function toggle() { var open = col.classList.toggle("is-open"); t.setAttribute("aria-expanded", String(open)); }
-        t.addEventListener("click", toggle);
-        t.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
-      });
+      box.after(dots);
+      var cur = -1;
+      function update() {
+        var mid = box.scrollLeft + box.clientWidth / 2, best = 0, bd = 1e9;
+        cards.forEach(function (c, i) { var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+        if (best === cur) return; cur = best;
+        cards.forEach(function (c, i) { c.classList.toggle("fx-current", i === best); });
+        Array.prototype.forEach.call(dots.children, function (d, i) { d.setAttribute("aria-current", i === best ? "true" : "false"); });
+      }
+      var raf = 0;
+      box.addEventListener("scroll", function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+      update();
     }
   }
 
