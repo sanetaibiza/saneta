@@ -277,3 +277,10 @@ html.pl-on .hero .fx-w { animation-play-state: paused; }
   .fx-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: rgba(16, 42, 84, .2); cursor: pointer; transition: width .4s var(--ease), background-color .4s var(--ease); }
   .fx-dots button[aria-current="true"] { width: 24px; background: var(--sun); }
 }
+
+/* Cuatro servicios: en ordenador, los cuatro en una sola fila (en tableta, 2 + 2) */
+@media (min-width: 1020px) {
+  .services { grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+  .services .service { grid-column: auto; }
+  .service h3 { letter-spacing: .16em; }
+}
