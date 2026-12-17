@@ -284,3 +284,8 @@ html.pl-on .hero .fx-w { animation-play-state: paused; }
   .services .service { grid-column: auto; }
   .service h3 { letter-spacing: .16em; }
 }
+
+/* Pie sin la columna de servicios: logo + contacto + información legal */
+@media (min-width: 960px) {
+  .footer-grid { grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)); }
+}

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sanetaibiza.github.io/saneta/sitemap.xml
+Sitemap: https://www.sanetaibiza.com/sitemap.xml
