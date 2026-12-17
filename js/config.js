@@ -36,7 +36,7 @@ const LOCATION = "Ibiza, Illes Balears";
 /* DIRECCIÓN DE LA WEB — ahora, la provisional de GitHub.
    Al pasar a un dominio propio, escribir aquí la dirección completa, sin
    barra final (https://www.…). Se usa para completar los datos estructurados. */
-const SITE_URL = "https://sanetaibiza.github.io/saneta";
+const SITE_URL = "https://www.sanetaibiza.com";
 
 /* Mensaje que aparece ya escrito al abrir WhatsApp. */
 const WHATSAPP_MESSAGE = "Hola, me gustaría solicitar un presupuesto de limpieza.";
