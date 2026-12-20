@@ -289,3 +289,13 @@ html.pl-on .hero .fx-w { animation-play-state: paused; }
 @media (min-width: 960px) {
   .footer-grid { grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)); }
 }
+
+
+/* =========================================================
+   TEXTOS FIJOS (20-12-2026): ningún texto se mueve al aparecer.
+   Solo se anima el eslogan de la portada («Tu espacio más limpio, más tuyo.»).
+   ========================================================= */
+.js [data-reveal], .js [data-reveal].is-in { opacity: 1 !important; }
+.js .section-head h2::after, .js .why-intro h2::after { transform: scaleX(1) !important; transition: none !important; }
+.js .contact-info > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+.hero-copy > *:not(.hero-title), .hero-kicker { animation: none !important; opacity: 1 !important; transform: none !important; }

@@ -33,6 +33,15 @@
   function onReady(fn) { if (document.readyState !== "loading") fn(); else document.addEventListener("DOMContentLoaded", fn); }
 
   onReady(function () {
+    /* Textos fijos: todo aparece ya en su sitio, sin animación de entrada
+       (solo se anima el eslogan de la portada) */
+    Array.prototype.forEach.call(document.querySelectorAll("[data-reveal]"), function (el) {
+      el.style.transition = "none";
+      el.classList.add("is-in");
+    });
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-reveal]"), function (el) { el.style.transition = ""; });
+    }); });
     /* Etiqueta de demostración */
     var badge = document.createElement("button");
     badge.type = "button";
@@ -91,7 +100,6 @@
     initHorarioMsg();
     if (reduce) { initForm(); return; }
 
-    splitHeadings();
 
     /* Titular de la portada palabra a palabra (mismo texto) */
     var title = document.querySelector(".hero-title");
