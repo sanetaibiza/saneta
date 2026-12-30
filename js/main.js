@@ -455,13 +455,11 @@
       var hab = f.habitaciones && !f.habitaciones.disabled ? f.habitaciones.value : "";
       var ban = f.banos && !f.banos.disabled ? f.banos.value : "";
       var casa = [];
-      if (hab === "estudio") casa.push("estudio");
-      else if (hab === "1") casa.push("1 habitación");
-      else if (hab === "5+") casa.push("5 habitaciones o más");
-      else if (hab) casa.push(hab + " habitaciones");
-      if (ban === "1") casa.push("1 baño");
-      else if (ban === "4+") casa.push("4 baños o más");
-      else if (ban) casa.push(ban + " baños");
+      /* «10+» → «10 habitaciones o más» y «5+» → «5 baños o más»: la automatización lee el número */
+      var masH = hab.slice(-1) === "+", masB = ban.slice(-1) === "+";
+      hab = hab.replace("+", ""); ban = ban.replace("+", "");
+      if (hab) casa.push(hab + (hab === "1" ? " habitación" : " habitaciones") + (masH ? " o más" : ""));
+      if (ban) casa.push(ban + (ban === "1" ? " baño" : " baños") + (masB ? " o más" : ""));
       if (casa.length) lineas.push((ESPACIO_TXT[espacio] || "Vivienda") + ": " + casa.join(", "));
       var frecuencia = limpieza === "Profunda" ? "Puntual" : f.frecuencia.value;
       var fuente = f.como_conocido ? f.como_conocido.value : "";

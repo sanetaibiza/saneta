@@ -493,12 +493,16 @@
               <label for="f-habitaciones">Bedrooms</label>
               <select id="f-habitaciones" name="habitaciones" required disabled>
                 <option value="" selected disabled>Select an option</option>
-                <option value="estudio">Studio</option>
                 <option value="1">1</option>
                 <option value="2">2</option>
                 <option value="3">3</option>
                 <option value="4">4</option>
-                <option value="5+">5 or more</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10+">10 or more</option>
               </select>
             </div>
             <div class="field" data-solo="vivienda" hidden>
@@ -508,7 +512,8 @@
                 <option value="1">1</option>
                 <option value="2">2</option>
                 <option value="3">3</option>
-                <option value="4+">4 or more</option>
+                <option value="4">4</option>
+                <option value="5+">5 or more</option>
               </select>
             </div>
             <!-- Frecuencia: no se pide en la limpieza profunda (siempre es puntual) -->
@@ -541,11 +546,11 @@
             </div>
             <div class="field field-wide">
               <label for="f-mensaje">Description of the place</label>
-              <textarea id="f-mensaje" name="mensaje" rows="4" required placeholder="Tell us anything we should know: approximate size in m², terrace, pets, specific tasks…"
-                        data-ph-vivienda="Tell us anything we should know: approximate size in m², terrace, pets, specific tasks…"
-                        data-ph-comunidad="Tell us how many floors and entrances there are, whether there is a lift and which communal areas need cleaning."
-                        data-ph-oficina="Tell us what kind of business it is, the approximate size in m², the number of bathrooms and your opening hours."
-                        data-ph-cristales="Tell us how many windows and glass doors there are, their approximate size and whether any are at height."></textarea>
+              <textarea id="f-mensaje" name="mensaje" rows="4" required placeholder="Please indicate the approximate size in m², whether there is a terrace or pets, and the specific tasks you need."
+                        data-ph-vivienda="Please indicate the approximate size in m², whether there is a terrace or pets, and the specific tasks you need."
+                        data-ph-comunidad="Please indicate the number of floors and entrances, whether there is a lift and which communal areas need cleaning."
+                        data-ph-oficina="Please indicate the type of business, the approximate size in m², the number of bathrooms and your opening hours."
+                        data-ph-cristales="Please indicate the number of windows and glass doors, their approximate size and whether any are at height."></textarea>
             </div>
             <div class="field field-wide">
               <label for="f-fuente">How did you hear about us? <span class="optional">(optional)</span></label>
