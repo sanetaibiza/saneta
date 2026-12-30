@@ -154,6 +154,11 @@
     });
 
     /* Textos que solo tienen sentido cuando WhatsApp está activo */
+    /* Sin número en config.js, todo lo del teléfono y de WhatsApp se oculta (css/styles.css).
+       Al escribir el número, vuelve a aparecer solo. */
+    root.classList.toggle("has-phone", !isPending(cfg.PHONE));
+    root.classList.toggle("has-whatsapp", !isPending(cfg.WHATSAPP));
+
     document.querySelectorAll("[data-if-whatsapp]").forEach(function (el) {
       el.hidden = isPending(cfg.WHATSAPP);
     });

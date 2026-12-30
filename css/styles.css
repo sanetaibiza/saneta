@@ -1073,3 +1073,15 @@ html.past-hero .float-actions { opacity: 1; visibility: visible; transform: none
 @media print {
   .topbar, .site-header, .float-actions, .mobile-bar, .notice { display: none; }
 }
+
+
+/* =========================================================
+   TELÉFONO Y WHATSAPP OCULTOS hasta que haya número en js/config.js (PHONE, WHATSAPP).
+   main.js añade .has-phone / .has-whatsapp al escribir el número, y todo vuelve a aparecer.
+   ========================================================= */
+html:not(.has-phone) [data-link="phone"],
+html:not(.has-phone) li:has(> [data-link="phone"]),
+html:not(.has-phone) [data-if-phone],
+html:not(.has-whatsapp) [data-link="whatsapp"],
+html:not(.has-whatsapp) li:has(> [data-link="whatsapp"]),
+html:not(.has-whatsapp) .float-actions { display: none !important; }
