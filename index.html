@@ -469,32 +469,64 @@
               <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required>
             </div>
             <div class="field">
-              <label for="f-servicio">Tipo de servicio</label>
+              <label for="f-servicio">Tipo de espacio</label>
               <select id="f-servicio" name="tipo_servicio" required>
                 <option value="" selected disabled>Selecciona una opción</option>
-                <option>Viviendas</option>
-                <option>Villas</option>
-                <option>Comunidades</option>
-                <option value="Oficinas y locales">Oficinas y negocios</option>
-                <option>Cristales</option>
+                <option value="Viviendas">Vivienda</option>
+                <option value="Villas">Villa</option>
+                <option value="Comunidades">Comunidad</option>
+                <option value="Oficinas y locales">Oficina o negocio</option>
               </select>
             </div>
             <div class="field">
+              <label for="f-limpieza">Tipo de limpieza</label>
+              <!-- Cristales se envía como servicio «Cristales» (precio cerrado). «Profunda» no se ofrece en comunidades. -->
+              <select id="f-limpieza" name="tipo_limpieza" required>
+                <option value="" selected disabled>Selecciona una opción</option>
+                <option value="Habitual">Habitual (mantenimiento)</option>
+                <option value="Profunda">Profunda (a fondo)</option>
+                <option value="Cristales">Cristales</option>
+              </select>
+            </div>
+            <!-- Solo para viviendas y villas (no en cristales): con esto se calculan las horas -->
+            <div class="field" data-solo="vivienda" hidden>
+              <label for="f-habitaciones">Habitaciones</label>
+              <select id="f-habitaciones" name="habitaciones" required disabled>
+                <option value="" selected disabled>Selecciona una opción</option>
+                <option value="estudio">Estudio</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5+">5 o más</option>
+              </select>
+            </div>
+            <div class="field" data-solo="vivienda" hidden>
+              <label for="f-banos">Baños</label>
+              <select id="f-banos" name="banos" required disabled>
+                <option value="" selected disabled>Selecciona una opción</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4+">4 o más</option>
+              </select>
+            </div>
+            <!-- Frecuencia: no se pide en la limpieza profunda (siempre es puntual) -->
+            <div class="field" id="f-frecuencia-wrap">
               <label for="f-frecuencia">Frecuencia</label>
               <select id="f-frecuencia" name="frecuencia" required>
                 <option value="" selected disabled>Selecciona una opción</option>
-                <option>Puntual</option>
-                <option>Semanal</option>
-                <option>Quincenal</option>
-                <option>Mensual</option>
-                <option>Otra</option>
+                <option value="Puntual">Puntual</option>
+                <option value="Semanal">Semanal</option>
+                <option value="Quincenal">Quincenal</option>
+                <option value="Mensual">Mensual</option>
               </select>
             </div>
             <!-- Preferencia del cliente, en texto libre. No reserva ni confirma nada: SA NETA confirma después la disponibilidad. -->
-            <div class="field field-wide">
+            <div class="field" id="f-horario-wrap">
               <label for="f-horario">Día y horario preferido</label>
               <input id="f-horario" name="horario" type="text" autocomplete="off" required
-                     placeholder="Ej.: Lunes y jueves de 10 a 12 / Flexible">
+                     placeholder="Ej.: Lunes y jueves de 10 a 12">
             </div>
             <div class="field field-wide">
               <label for="f-zona">Localidad</label>
@@ -509,7 +541,22 @@
             </div>
             <div class="field field-wide">
               <label for="f-mensaje">Descripción del lugar</label>
-              <textarea id="f-mensaje" name="mensaje" rows="4" required placeholder="Cuéntanos cómo es el espacio: nº de baños y habitaciones, metros aproximados y qué tareas necesitas."></textarea>
+              <textarea id="f-mensaje" name="mensaje" rows="4" required placeholder="Cuéntanos lo que debamos saber: metros aproximados, terraza, mascotas, tareas concretas…"
+                        data-ph-vivienda="Cuéntanos lo que debamos saber: metros aproximados, terraza, mascotas, tareas concretas…"
+                        data-ph-comunidad="Cuéntanos cuántas plantas y portales hay, si hay ascensor y qué zonas comunes hay que limpiar."
+                        data-ph-oficina="Cuéntanos qué tipo de negocio es, los metros aproximados, el nº de baños y vuestro horario de apertura."
+                        data-ph-cristales="Cuéntanos cuántas ventanas y cristaleras hay, su tamaño aproximado y si hay alturas."></textarea>
+            </div>
+            <div class="field field-wide">
+              <label for="f-fuente">¿Cómo nos has conocido? <span class="optional">(opcional)</span></label>
+              <select id="f-fuente" name="como_conocido">
+                <option value="" selected>Selecciona una opción</option>
+                <option value="Flyer">Flyer</option>
+                <option value="Instagram">Instagram</option>
+                <option value="Google">Google</option>
+                <option value="Recomendación">Recomendación</option>
+                <option value="Otro">Otro</option>
+              </select>
             </div>
             <!-- Campo trampa contra envíos automáticos: debe quedar vacío y oculto. -->
             <div class="field-trap" aria-hidden="true">

@@ -24,7 +24,10 @@
       nombre: "Escriu el teu nom.",
       telefono: "Escriu un telèfon de contacte.",
       email: "Escriu un correu electrònic vàlid, per exemple nom@correu.com.",
-      tipo_servicio: "Selecciona el tipus de servei.",
+      tipo_servicio: "Selecciona el tipus d'espai.",
+      tipo_limpieza: "Selecciona el tipus de neteja.",
+      habitaciones: "Selecciona el nombre d'habitacions.",
+      banos: "Selecciona el nombre de banys.",
       frecuencia: "Selecciona la freqüència.",
       zona: "Escriu la teva localitat.",
       mensaje: "Explica'ns com és l'espai per poder preparar el pressupost.",
@@ -52,7 +55,10 @@
       nombre: "Please enter your name.",
       telefono: "Please enter a contact phone number.",
       email: "Please enter a valid email, for example name@email.com.",
-      tipo_servicio: "Please select the type of service.",
+      tipo_servicio: "Please select the type of space.",
+      tipo_limpieza: "Please select the type of cleaning.",
+      habitaciones: "Please select the number of bedrooms.",
+      banos: "Please select the number of bathrooms.",
       frecuencia: "Please select the frequency.",
       zona: "Please enter your town.",
       mensaje: "Please tell us a little about the space so we can prepare your quote.",
@@ -79,7 +85,10 @@
       nombre: "Escribe tu nombre.",
       telefono: "Escribe un teléfono de contacto.",
       email: "Escribe un email válido, por ejemplo nombre@correo.com.",
-      tipo_servicio: "Selecciona el tipo de servicio.",
+      tipo_servicio: "Selecciona el tipo de espacio.",
+      tipo_limpieza: "Selecciona el tipo de limpieza.",
+      habitaciones: "Selecciona el número de habitaciones.",
+      banos: "Selecciona el número de baños.",
       frecuencia: "Selecciona la frecuencia.",
       zona: "Escribe tu localidad.",
       mensaje: "Cuéntanos cómo es el espacio para poder preparar el presupuesto.",
@@ -379,17 +388,98 @@
       status.hidden = false;
     }
 
+    /* Preguntas según el espacio y el tipo de limpieza:
+       · Habitaciones y baños: solo viviendas y villas (no en cristales); con ellos se calculan las horas.
+       · «Profunda» no se ofrece en comunidades.
+       · La limpieza profunda siempre es puntual: no se pregunta la frecuencia.
+       · La pista de «Descripción del lugar» cambia según el espacio (o cristales). */
+    var fEspacio = form.elements.tipo_servicio;
+    var fLimpieza = form.elements.tipo_limpieza;
+    var fFrecuencia = form.elements.frecuencia;
+    var fMensaje = form.elements.mensaje;
+    function showField(wrap, show) {
+      if (!wrap) return;
+      wrap.hidden = !show;
+      Array.prototype.forEach.call(wrap.querySelectorAll("input, select, textarea"), function (el) {
+        el.disabled = !show;
+        if (!show) setError(el, "");
+      });
+    }
+    function syncForm() {
+      if (!fEspacio || !fLimpieza) return;
+      var espacio = fEspacio.value, limpieza = fLimpieza.value;
+      var profunda = fLimpieza.querySelector('option[value="Profunda"]');
+      var esComunidad = espacio === "Comunidades";
+      if (profunda) {
+        profunda.hidden = esComunidad;
+        profunda.disabled = esComunidad;
+        if (esComunidad && limpieza === "Profunda") { fLimpieza.value = ""; limpieza = ""; }
+      }
+      var esVivienda = espacio === "Viviendas" || espacio === "Villas";
+      Array.prototype.forEach.call(form.querySelectorAll('[data-solo="vivienda"]'), function (w) {
+        showField(w, esVivienda && limpieza !== "Cristales");
+      });
+      var frecWrap = document.getElementById("f-frecuencia-wrap");
+      var horWrap = document.getElementById("f-horario-wrap");
+      var sinFrecuencia = limpieza === "Profunda";
+      showField(frecWrap, !sinFrecuencia);
+      if (horWrap) horWrap.classList.toggle("field-wide", sinFrecuencia);
+      if (fMensaje) {
+        var clave = limpieza === "Cristales" ? "cristales" : esComunidad ? "comunidad" :
+          espacio === "Oficinas y locales" ? "oficina" : "vivienda";
+        var ph = fMensaje.getAttribute("data-ph-" + clave);
+        if (ph) fMensaje.placeholder = ph;
+      }
+    }
+    form.addEventListener("change", function (e) {
+      if (e.target === fEspacio || e.target === fLimpieza) syncForm();
+    });
+    form.addEventListener("reset", function () { setTimeout(syncForm, 0); });
+    syncForm();
+
+    /* Lo que se envía. Los textos añadidos van siempre en español: la automatización de presupuestos
+       los lee («Cristales» como servicio, «Limpieza profunda», «3 habitaciones», «2 baños»). */
+    var ESPACIO_TXT = { "Viviendas": "Vivienda", "Villas": "Villa", "Comunidades": "Comunidad", "Oficinas y locales": "Oficina o negocio" };
     function collect() {
       var f = form.elements;
+      var espacio = f.tipo_servicio.value;
+      var limpieza = f.tipo_limpieza ? f.tipo_limpieza.value : "";
+      var lineas = [];
+      var servicio = espacio;
+      if (limpieza === "Cristales") {
+        servicio = "Cristales";
+        lineas.push("Espacio: " + (ESPACIO_TXT[espacio] || espacio));
+      } else if (limpieza) {
+        lineas.push("Tipo de limpieza: " + (limpieza === "Profunda" ? "Limpieza profunda" : "Habitual"));
+      }
+      var hab = f.habitaciones && !f.habitaciones.disabled ? f.habitaciones.value : "";
+      var ban = f.banos && !f.banos.disabled ? f.banos.value : "";
+      var casa = [];
+      if (hab === "estudio") casa.push("estudio");
+      else if (hab === "1") casa.push("1 habitación");
+      else if (hab === "5+") casa.push("5 habitaciones o más");
+      else if (hab) casa.push(hab + " habitaciones");
+      if (ban === "1") casa.push("1 baño");
+      else if (ban === "4+") casa.push("4 baños o más");
+      else if (ban) casa.push(ban + " baños");
+      if (casa.length) lineas.push((ESPACIO_TXT[espacio] || "Vivienda") + ": " + casa.join(", "));
+      var frecuencia = limpieza === "Profunda" ? "Puntual" : f.frecuencia.value;
+      var fuente = f.como_conocido ? f.como_conocido.value : "";
+      var texto = f.mensaje.value.trim();
       return {
         nombre: f.nombre.value.trim(),
         telefono: f.telefono.value.trim(),
         email: f.email.value.trim(),
-        tipo_servicio: f.tipo_servicio.value,
+        tipo_servicio: servicio,
+        espacio: ESPACIO_TXT[espacio] || espacio,
+        tipo_limpieza: limpieza === "Profunda" ? "Limpieza profunda" : limpieza,
+        fuente: fuente,
         zona: f.zona.value.trim(),
-        frecuencia: f.frecuencia.value,
+        frecuencia: frecuencia,
         horario: f.horario.value.trim(),
-        mensaje: f.mensaje.value.trim()
+        /* Los datos elegidos van delante del texto del cliente, para que la automatización los lea primero */
+        mensaje: (lineas.length ? lineas.join("\n") + (texto ? "\n\n" : "") : "") + texto +
+          (fuente ? "\n\nNos ha conocido por: " + fuente : "")
       };
     }
 
@@ -446,10 +536,13 @@
           "Teléfono": data.telefono,
           "email": data.email,
           "Tipo de servicio": data.tipo_servicio,
+          "Espacio": data.espacio,
+          "Tipo de limpieza": data.tipo_limpieza,
           "Dirección": data.zona,
           "Frecuencia": data.frecuencia,
           "Día y horario preferido": data.horario || "(sin indicar)",
           "Descripción del lugar": data.mensaje || "(sin descripción)",
+          "Cómo nos ha conocido": data.fuente || "(sin indicar)",
           "Idioma de la web": LANG_NAME,
           "_subject": "Solicitud de presupuesto · " + data.tipo_servicio + " · " + data.zona,
           "_template": "table",
@@ -490,6 +583,8 @@
         "Teléfono: " + data.telefono,
         "Email: " + data.email,
         "Tipo de servicio: " + data.tipo_servicio,
+        "Espacio: " + data.espacio,
+        "Tipo de limpieza: " + data.tipo_limpieza,
         "Dirección: " + data.zona,
         "Frecuencia: " + data.frecuencia,
         "Día y horario preferido: " + (data.horario || "(sin indicar)"),

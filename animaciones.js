@@ -237,14 +237,16 @@
     barBox.innerHTML = "<i></i>";
     form.insertBefore(barBox, form.firstChild);
     function upd() {
-      var ok = 0;
+      var ok = 0, total = 0;
       req.forEach(function (f) {
+        if (f.disabled) return;   /* preguntas que no tocan para ese espacio */
+        total++;
         var good = f.type === "checkbox" ? f.checked : (f.value.trim() !== "" && f.checkValidity());
         if (good) ok++;
         var field = f.closest(".field");
         if (field) field.classList.toggle("fx-ok", good);
       });
-      barBox.style.setProperty("--fp", (ok / req.length).toFixed(3));
+      barBox.style.setProperty("--fp", (total ? ok / total : 0).toFixed(3));
     }
     form.addEventListener("input", upd);
     form.addEventListener("change", upd);
