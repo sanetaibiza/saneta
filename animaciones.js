@@ -5,6 +5,7 @@
 (function () {
   "use strict";
   var EN = document.documentElement.lang === "en";
+  var CA = document.documentElement.lang === "ca";
 
   /* ---------- MODO DEMOSTRACIÓN: el formulario no envía nada ----------
      Las peticiones a FormSubmit y a la hoja de Google se responden aquí
@@ -46,8 +47,8 @@
     var badge = document.createElement("button");
     badge.type = "button";
     badge.className = "fx-demo";
-    badge.textContent = EN ? "Demo" : "Demostración";
-    badge.title = EN ? "Preview only: the form sends nothing" : "Solo vista previa: el formulario no envía nada";
+    badge.textContent = EN ? "Demo" : CA ? "Demostració" : "Demostración";
+    badge.title = EN ? "Preview only: the form sends nothing" : CA ? "Només vista prèvia: el formulari no envia res" : "Solo vista previa: el formulario no envía nada";
     badge.addEventListener("click", function () { badge.remove(); });
     if (!LIVE) document.body.appendChild(badge);
 
@@ -55,7 +56,7 @@
 
     var top = document.createElement("button");
     top.type = "button"; top.className = "fx-top";
-    top.setAttribute("aria-label", EN ? "Back to top" : "Volver arriba");
+    top.setAttribute("aria-label", EN ? "Back to top" : CA ? "Tornar a dalt" : "Volver arriba");
     top.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="22"/><circle class="ring" cx="24" cy="24" r="22"/></svg><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
     top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
     var floatBox = document.querySelector(".float-actions");
@@ -192,7 +193,7 @@
     if (box && cards.length && window.matchMedia("(max-width: 559.98px)").matches) {
       var EN = document.documentElement.lang === "en";
       var dots = document.createElement("div"); dots.className = "fx-dots";
-      dots.setAttribute("aria-label", EN ? "Services" : "Servicios");
+      dots.setAttribute("aria-label", EN ? "Services" : document.documentElement.lang === "ca" ? "Serveis" : "Servicios");
       cards.forEach(function (c, i) {
         var d = document.createElement("button"); d.type = "button";
         d.setAttribute("aria-label", (c.querySelector("h3") || {}).textContent || String(i + 1));
@@ -218,7 +219,7 @@
   function initHorarioMsg() {
     var form = document.getElementById("quote-form");
     if (!form || !("MutationObserver" in window)) return;
-    var msg = document.documentElement.lang === "en" ? "Please tell us your preferred day and time." : "Indica el día y el horario que prefieres.";
+    var msg = document.documentElement.lang === "en" ? "Please tell us your preferred day and time." : document.documentElement.lang === "ca" ? "Indica el dia i l'horari que prefereixes." : "Indica el día y el horario que prefieres.";
     new MutationObserver(function () {
       var e = document.getElementById("f-horario-error");
       if (e && e.textContent !== msg) e.textContent = msg;

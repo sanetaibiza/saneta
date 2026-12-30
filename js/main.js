@@ -12,7 +12,38 @@
   /* Idioma de la página: la versión en inglés está en la carpeta en/ y lleva <html lang="en"> */
   var isEn = (root.getAttribute("lang") || "").toLowerCase().indexOf("en") === 0;
   var base = "";   /* cada idioma tiene sus páginas legales en su misma carpeta (en/ para el inglés) */
-  var TEXT = isEn ? {
+  /* La versión en catalán está en la carpeta ca/ y lleva <html lang="ca"> */
+  var isCa = (root.getAttribute("lang") || "").toLowerCase().indexOf("ca") === 0;
+  var LANG_NAME = isEn ? "Inglés" : isCa ? "Catalán" : "Español";
+  var TEXT_CA = {
+    openMenu: "Obrir el menú", closeMenu: "Tancar el menú",
+    rating: function (n) { return "Valoració: " + n + " de 5 estrelles"; },
+    reviewsLabel: "Opinions de clients. Fes servir les fletxes per veure'n més.",
+    prevReviews: "Opinions anteriors", nextReviews: "Més opinions",
+    errors: {
+      nombre: "Escriu el teu nom.",
+      telefono: "Escriu un telèfon de contacte.",
+      email: "Escriu un correu electrònic vàlid, per exemple nom@correu.com.",
+      tipo_servicio: "Selecciona el tipus de servei.",
+      frecuencia: "Selecciona la freqüència.",
+      zona: "Escriu la teva localitat.",
+      mensaje: "Explica'ns com és l'espai per poder preparar el pressupost.",
+      privacidad: "Has d'acceptar la política de privacitat i l'avís legal per enviar la sol·licitud."
+    },
+    checkField: "Revisa aquest camp.",
+    noteMail: "En prémer el botó s'obrirà el teu correu amb la sol·licitud ja escrita: només l'hauràs d'enviar.",
+    received: "Hem rebut la teva sol·licitud. Et respondrem al més aviat possible.",
+    sendError: function (link) { return "No hem pogut enviar la sol·licitud. Torna-ho a provar o escriu-nos a " + link + "."; },
+    mailReady: function (link) { return "La teva sol·licitud està preparada a l'aplicació de correu: només has de prémer <strong>Enviar</strong>. Si no s'ha obert, escriu-nos a " + link + "."; },
+    noticeLabel: "Avís legal i de galetes",
+    notice: function (b) {
+      return 'Aquest web no utilitza galetes de seguiment ni de publicitat. En acceptar confirmes que has llegit l\'' +
+        '<a href="' + b + 'aviso-legal.html">avís legal</a>, la <a href="' + b + 'politica-privacidad.html">política de privacitat</a> i la ' +
+        '<a href="' + b + 'politica-cookies.html">política de galetes</a>.';
+    },
+    accept: "Acceptar"
+  };
+  var TEXT = isCa ? TEXT_CA : isEn ? {
     openMenu: "Open menu", closeMenu: "Close menu",
     rating: function (n) { return "Rating: " + n + " out of 5 stars"; },
     reviewsLabel: "Client reviews. Use the arrows to see more.",
@@ -106,7 +137,7 @@
       } else {
         var number = digits(cfg.WHATSAPP);
         if (number.length === 9) number = "34" + number; /* número español sin prefijo */
-        a.href = "https://wa.me/" + number + "?text=" + encodeURIComponent((isEn && cfg.WHATSAPP_MESSAGE_EN) || cfg.WHATSAPP_MESSAGE || "");
+        a.href = "https://wa.me/" + number + "?text=" + encodeURIComponent((isEn && cfg.WHATSAPP_MESSAGE_EN) || (isCa && cfg.WHATSAPP_MESSAGE_CA) || cfg.WHATSAPP_MESSAGE || "");
         a.target = "_blank";
         a.rel = "noopener";
         a.removeAttribute("data-pending");
@@ -383,7 +414,7 @@
             frecuencia: data.frecuencia,
             horario: data.horario,
             mensaje: data.mensaje,
-            idioma: isEn ? "Inglés" : "Español",
+            idioma: LANG_NAME,
             web: form.elements.web.value
           })
         }).catch(function () { /* la hoja no responde: el envío normal sigue */ });
@@ -419,7 +450,7 @@
           "Frecuencia": data.frecuencia,
           "Día y horario preferido": data.horario || "(sin indicar)",
           "Descripción del lugar": data.mensaje || "(sin descripción)",
-          "Idioma de la web": isEn ? "Inglés" : "Español",
+          "Idioma de la web": LANG_NAME,
           "_subject": "Solicitud de presupuesto · " + data.tipo_servicio + " · " + data.zona,
           "_template": "table",
           "_captcha": "false"
@@ -466,7 +497,7 @@
         "Descripción del lugar:",
         data.mensaje || "(sin descripción)",
         "",
-        "Idioma de la web: " + (isEn ? "Inglés" : "Español")
+        "Idioma de la web: " + (LANG_NAME)
       ].join("\n");
 
       window.location.href = "mailto:" + cfg.EMAIL +
@@ -491,7 +522,7 @@
       var data = JSON.parse(node.textContent);
       if (!isPending(cfg.SITE_URL)) {
         var siteBase = cfg.SITE_URL.replace(/\/+$/, "");
-        data.url = siteBase + (isEn ? "/en/" : "/");
+        data.url = siteBase + (isEn ? "/en/" : isCa ? "/ca/" : "/");
         data.logo = siteBase + "/assets/logo-oficial.png";
         data.image = siteBase + "/assets/og-image.jpg";
       }

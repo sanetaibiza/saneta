@@ -15,6 +15,8 @@ const TAGLINE = "Tu espacio más limpio, más tuyo.";
 
 /* El eslogan en la versión en inglés de la web (carpeta en/). */
 const TAGLINE_EN = "Your space, cleaner and truly yours.";
+/* El eslogan en la versión en catalán de la web (carpeta ca/). */
+const TAGLINE_CA = "El teu espai més net, més teu.";
 
 const EMAIL = "sanetaibiza@gmail.com";
 
@@ -43,6 +45,8 @@ const WHATSAPP_MESSAGE = "Hola, me gustaría solicitar un presupuesto de limpiez
 
 /* El mismo mensaje para quien escribe desde la versión en inglés. */
 const WHATSAPP_MESSAGE_EN = "Hello, I would like to request a cleaning quote.";
+/* El mismo mensaje para quien escribe desde la versión en catalán. */
+const WHATSAPP_MESSAGE_CA = "Hola, m'agradaria demanar un pressupost de neteja.";
 
 /* --------------------------------------------------------------------------
    ENVÍO DEL FORMULARIO DE PRESUPUESTO
@@ -100,6 +104,6 @@ const SHOW_GALLERY = false;
 
 /* No modificar a partir de aquí. */
 window.SA_NETA = {
-  COMPANY_NAME, COMPANY_SUBTITLE, TAGLINE, TAGLINE_EN, EMAIL, PHONE, WHATSAPP, LOCATION,
-  WHATSAPP_MESSAGE, WHATSAPP_MESSAGE_EN, FORM_ENDPOINT, SHEETS_ENDPOINT, TESTIMONIALS, SHOW_TESTIMONIALS, SHOW_GALLERY, SITE_URL,
+  COMPANY_NAME, COMPANY_SUBTITLE, TAGLINE, TAGLINE_EN, TAGLINE_CA, EMAIL, PHONE, WHATSAPP, LOCATION,
+  WHATSAPP_MESSAGE, WHATSAPP_MESSAGE_EN, WHATSAPP_MESSAGE_CA, FORM_ENDPOINT, SHEETS_ENDPOINT, TESTIMONIALS, SHOW_TESTIMONIALS, SHOW_GALLERY, SITE_URL,
 };

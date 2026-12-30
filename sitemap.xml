@@ -3,16 +3,27 @@
   <url>
     <loc>https://www.sanetaibiza.com/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.sanetaibiza.com/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.sanetaibiza.com/ca/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sanetaibiza.com/en/"/>
+  </url>
+  <url>
+    <loc>https://www.sanetaibiza.com/ca/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.sanetaibiza.com/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.sanetaibiza.com/ca/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sanetaibiza.com/en/"/>
   </url>
   <url>
     <loc>https://www.sanetaibiza.com/en/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.sanetaibiza.com/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.sanetaibiza.com/ca/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sanetaibiza.com/en/"/>
   </url>
   <url><loc>https://www.sanetaibiza.com/aviso-legal.html</loc></url>
   <url><loc>https://www.sanetaibiza.com/politica-privacidad.html</loc></url>
   <url><loc>https://www.sanetaibiza.com/politica-cookies.html</loc></url>
+  <url><loc>https://www.sanetaibiza.com/ca/aviso-legal.html</loc></url>
+  <url><loc>https://www.sanetaibiza.com/ca/politica-privacidad.html</loc></url>
+  <url><loc>https://www.sanetaibiza.com/ca/politica-cookies.html</loc></url>
   <url><loc>https://www.sanetaibiza.com/en/aviso-legal.html</loc></url>
   <url><loc>https://www.sanetaibiza.com/en/politica-privacidad.html</loc></url>
   <url><loc>https://www.sanetaibiza.com/en/politica-cookies.html</loc></url>
